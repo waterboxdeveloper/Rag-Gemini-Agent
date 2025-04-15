@@ -1,0 +1,61 @@
+# Proyecto: Creación de un Agente RAG con Langchain, Gemini 2.0 Flash y ChromaDB
+
+## Descripción General del Proyecto
+
+Este proyecto tiene como objetivo desarrollar un agente de Recuperación Aumentada Generativa (RAG) utilizando Python, la librería Langchain, la API de Gemini 2.0 Flash de Google y la base de datos de vectores ChromaDB. El proyecto se dividirá en dos archivos de Python para facilitar el desarrollo y la comprensión del flujo de trabajo.
+
+## Objetivo Principal
+
+Implementar un sistema RAG funcional que pueda responder preguntas basadas en un corpus de documentos de texto (transcripciones de video).
+
+## Estructura del Proyecto
+
+El repositorio contendrá los siguientes elementos principales:
+
+1.  **Carpeta `corpus/`:** Contendrá los archivos de texto con las transcripciones de los videos.
+2.  **Archivo `script_1_procesamiento_vector_db.py`:** Implementará la lógica para:
+    * Cargar y procesar los archivos de texto del `corpus/`.
+    * Dividir los documentos en fragmentos (chunks).
+    * Generar embeddings para estos fragmentos utilizando un modelo de embedding compatible con Langchain y Gemini.
+    * Crear e indexar una base de datos de vectores ChromaDB para almacenar los fragmentos y sus embeddings.
+3.  **Archivo `script_2_agente_rag.py`:** Implementará la lógica para:
+    * Recibir una consulta del usuario.
+    * Generar el embedding de la consulta.
+    * Buscar los fragmentos de texto más relevantes en la base de datos de vectores ChromaDB.
+    * Preparar un prompt para el modelo Gemini 2.0 Flash, combinando la consulta y el contexto recuperado.
+    * Enviar la solicitud a la API de Gemini 2.0 Flash a través de Langchain.
+    * Mostrar la respuesta generada por el modelo.
+4.  **Archivo `requirements.txt`:** Listará las dependencias de Python necesarias para ejecutar los scripts (se generará a medida que se utilicen las librerías).
+
+## Tecnologías Clave
+
+* **Python:** Lenguaje de programación principal.
+* **Langchain:** Framework para construir aplicaciones LLM. Se utilizará para la gestión del flujo RAG, la interacción con el modelo de embedding y la API de Gemini.
+* **`langchain_google_genai`:** Integración de Langchain para interactuar con los modelos Gemini de Google.
+* **Google Gemini 2.0 Flash API:** El LLM utilizado para generar las respuestas basadas en el contexto recuperado.
+* **ChromaDB:** Base de datos de vectores para almacenar y realizar búsquedas de similitud en los embeddings de los documentos.
+
+## Flujo de Trabajo Detallado
+
+**Script 1: Procesamiento del Corpus y Vector DB (`script_1_procesamiento_vector_db.py`)**
+
+1.  **Carga de Datos:** Leer los archivos `.txt` de la carpeta `corpus/`.
+2.  **Chunking:** Dividir el texto de cada archivo en fragmentos más pequeños y manejables.
+3.  **Embeddings:** Utilizar un modelo de embedding (integrado con Langchain y compatible con Gemini) para generar representaciones vectoriales de cada chunk.
+4.  **Creación de Vector DB:** Inicializar una instancia de ChromaDB.
+5.  **Indexación:** Almacenar los chunks de texto junto con sus embeddings en la base de datos ChromaDB.
+
+**Script 2: Implementación del Agente RAG (`script_2_agente_rag.py`)**
+
+1.  **Consulta del Usuario:** Definir una variable para simular la pregunta del usuario.
+2.  **Embedding de la Consulta:** Generar el embedding de la consulta del usuario utilizando el mismo modelo de embedding que se usó para los documentos.
+3.  **Búsqueda en Vector DB:** Realizar una búsqueda de similitud en ChromaDB utilizando el embedding de la consulta para encontrar los chunks más relevantes.
+4.  **Preparación del Prompt:** Crear un prompt para Gemini 2.0 Flash que incluya la consulta original del usuario y los fragmentos de texto relevantes recuperados de la Vector DB. Utilizar las funcionalidades de PromptTemplate de Langchain puede ser útil aquí.
+5.  **Llamada al LLM:** Utilizar la integración de Langchain con Gemini 2.0 Flash para enviar el prompt al modelo y obtener una respuesta.
+6.  **Presentación de la Respuesta:** Imprimir o mostrar la respuesta generada por el modelo.
+
+## Próximos Pasos
+
+
+---
+

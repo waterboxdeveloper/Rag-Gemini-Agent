@@ -1,0 +1,103 @@
+# RAG vs Fine-Tuning: Fortalezas, Casos de Uso y Cómo Elegir entre Ellos
+
+## Introducción
+
+Tanto el RAG (Retrieval-Augmented Generation) como el Fine-Tuning son técnicas fundamentales 
+para mejorar el rendimiento de los modelos de lenguaje de gran escala (LLMs). 
+
+Ambos enfoques tienen distintas fortalezas y son útiles en contextos específicos. 
+Esta guía explica en qué consisten, cuándo usarlos y cómo pueden integrarse en 
+aplicaciones impulsadas por inteligencia artificial.
+
+## El Desafío Principal
+
+Uno de los mayores desafíos al trabajar con modelos generativos de lenguaje es 
+cómo mejorar sus capacidades sin perder precisión ni flexibilidad. 
+
+Por ejemplo, si se pregunta a un modelo quién ganó la Eurocopa 2024, es posible 
+que no pueda responder correctamente si no fue entrenado con datos recientes. 
+
+Esto resalta una limitación común: muchos modelos de lenguaje no tienen acceso a:
+- Información actualizada
+- Datos específicos de dominio
+
+## RAG (Retrieval-Augmented Generation)
+
+### ¿Qué es RAG?
+
+RAG es una técnica que permite ampliar el conocimiento del modelo mediante la 
+incorporación de información externa y actual. 
+
+El sistema funciona en tres pasos:
+1. Toma un prompt inicial del usuario
+2. Recupera documentos relevantes con información relacionada
+3. Combina ambos para generar una respuesta más precisa
+
+### Ventajas de RAG
+
+Las principales ventajas son:
+- No requiere modificar ni reentrenar el modelo base
+- Proporciona contexto actualizado en tiempo real
+- Reduce el riesgo de alucinaciones
+- Mejora la transparencia (se pueden citar fuentes)
+
+### Casos de Uso Ideales para RAG
+- Chatbots de soporte
+- Asistentes con información regulatoria
+- Aplicaciones que dependen de datos cambiantes
+
+## Fine-Tuning
+
+### ¿Qué es Fine-Tuning?
+
+Fine-Tuning consiste en entrenar nuevamente un modelo base utilizando datos 
+específicos, etiquetados y ajustados a un dominio particular. 
+
+A diferencia de RAG, el conocimiento se incorpora directamente en los pesos 
+del modelo, no se agrega externamente.
+
+### Ventajas del Fine-Tuning
+
+Permite personalizar:
+- Contenido de las respuestas
+- Estilo y tono
+- Precisión en dominios específicos
+
+### Casos de Uso Ideales
+- Aplicaciones corporativas
+- Contextos legales
+- Aplicaciones médicas
+- Donde el lenguaje debe ser consistente
+
+## Comparación y Elección
+
+### Cuándo Usar RAG
+- Datos que cambian rápidamente
+- Necesidad de información en tiempo real
+- Importancia de transparencia
+- Evitar costos de reentrenamiento
+
+### Cuándo Usar Fine-Tuning
+- Información estructurada e histórica
+- Datos especializados
+- Lenguaje técnico crítico
+- Personalización profunda necesaria
+
+## Combinando Ambas Técnicas
+
+Es posible y a menudo recomendable combinar RAG y Fine-Tuning:
+- Fine-Tuning para el estilo y terminología base
+- RAG para consultar fuentes actualizadas
+- Lograr equilibrio entre personalización y actualización
+- Mejorar precisión y confiabilidad
+
+## Conclusión
+
+La elección entre RAG y Fine-Tuning depende de:
+- Tipo de datos
+- Necesidad de actualización
+- Nivel de personalización requerido
+- Importancia de la transparencia
+
+Ambas técnicas son valiosas para desarrollar aplicaciones de IA más efectivas, 
+confiables y alineadas con los objetivos del negocio.

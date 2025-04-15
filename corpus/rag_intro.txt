@@ -1,0 +1,127 @@
+# Base de Conocimiento: Generación Aumentada por Recuperación (RAG)
+
+## Metadatos
+- Video: 1
+- Fuente: https://www.youtube.com/watch?v=uO6r0vQmGB0
+
+## Definición
+
+RAG (Retrieval Augmented Generation - Generación Aumentada por Recuperación) es una 
+técnica diseñada para mejorar significativamente la aplicabilidad y fiabilidad de 
+los Modelos Lingüísticos Grandes (LLMs).
+
+## Problemas que Aborda RAG
+
+Los LLMs estándar, aunque son herramientas potentes, presentan limitaciones 
+significativas para aplicaciones que requieren alta precisión:
+
+### 1. Información Desactualizada
+- Los LLMs generan respuestas basadas en datos de entrenamiento con fecha de corte
+- Puede llevar a respuestas obsoletas
+- No pueden responder sobre eventos posteriores a su entrenamiento
+- Las respuestas pueden parecer convincentes pero ser incorrectas
+
+### 2. Falta de Transparencia y Fuentes
+- Los LLMs no indican cómo llegaron a una respuesta específica
+- No citan fuentes de información
+- Requiere confiar ciegamente en la precisión del modelo
+- No hay posibilidad de verificación externa
+
+## Funcionamiento de RAG
+
+RAG opera conectando el LLM a un almacén de datos externo y actualizado.
+
+### Proceso Paso a Paso
+1. **Recepción del Prompt**
+   - El usuario o sistema envía una consulta al LLM
+
+2. **Recuperación de Información**
+   - El recuperador (retriever) busca información relevante
+   - Extrae datos específicos del almacén externo
+   - Se basa en el contenido del prompt
+
+3. **Aumentación del Contexto**
+   - La información recuperada se inyecta en el contexto
+   - Se combina con el prompt original
+
+4. **Generación de Respuesta**
+   - El LLM utiliza tanto el prompt como la información adicional
+   - Formula una respuesta más precisa y fundamentada
+
+## Ejemplo Práctico: Resultados Deportivos
+
+### Proceso
+1. Conexión a base de datos de marcadores en tiempo real
+2. Consulta de la base de datos al recibir una pregunta
+3. Adición de información al contexto del LLM
+4. Generación de respuesta con datos actualizados
+
+### Beneficios del Ejemplo
+- Obtención de información actualizada
+- Fuente verificable (base de datos)
+- LLM actúa como interfaz inteligente
+
+## Arquitectura General de RAG
+
+### Componentes
+1. **Prompt**
+   - Entrada inicial del usuario
+
+2. **Vectorización** (Opcional)
+   - Conversión del prompt a vector
+   - Facilita búsqueda semántica
+
+3. **Recuperación**
+   - Búsqueda en base de datos vectorial
+   - Basada en similitud con el prompt
+
+4. **Aumentación**
+   - Combinación de datos recuperados con prompt original
+
+5. **Generación**
+   - Producción de respuesta con contexto aumentado
+
+6. **Evidencia** (Opcional)
+   - Citación de fuentes utilizadas
+
+## Beneficios Principales
+
+1. **Evita Reentrenamientos Costosos**
+   - Usa información actualizada sin reentrenar el modelo
+   - Solo requiere mantener actualizado el almacén de datos
+
+2. **Validación de Fuentes**
+   - Transparencia sobre origen de información
+   - Permite verificación
+   - Aumenta confianza en respuestas
+
+3. **Manejo de Incertidumbre**
+   - Puede indicar cuando no encuentra información
+   - Reduce riesgo de desinformación
+
+## Consideraciones y Desafíos
+
+### 1. Calidad de Datos
+- Efectividad depende de calidad del almacén
+- Precisión del recuperador es crucial
+
+### 2. Eficiencia
+- Búsqueda y recuperación deben ser rápidas
+- Evitar latencia significativa
+- Selección precisa de información
+
+### 3. Uso de Datos
+- Asegurar priorización de información recuperada
+- Requiere técnicas específicas de ingeniería de prompts
+
+## Perspectiva sobre Fiabilidad
+
+### Ventajas
+- Capacidad de admitir desconocimiento
+- Preferible a generar información incorrecta
+- Reduce riesgo de respuestas engañosas
+
+### Nota Final
+El autor menciona no ser un experto absoluto en RAG, presentando estos conceptos 
+como una introducción general para fomentar mayor investigación sobre su 
+aplicabilidad.

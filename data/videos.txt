@@ -1,0 +1,61 @@
+Base de Conocimiento: Generación Aumentada por Recuperación (RAG) VIDEO 1
+LINK VIDEO 1 : https://www.youtube.com/watch?v=uO6r0vQmGB0
+Definición
+
+RAG son las siglas de Retrieval Augmented Generation (Generación Aumentada por Recuperación). Es una técnica diseñada para mejorar significativamente la aplicabilidad y fiabilidad de los Modelos Lingüísticos Grandes (LLMs).
+
+Problemas que Aborda RAG
+
+Los LLMs estándar, aunque son herramientas potentes, presentan ciertas limitaciones significativas para su implementación en aplicaciones que requieren alta precisión:
+
+Información Desactualizada: Los LLMs generan respuestas basadas principalmente en los datos con los que fueron entrenados, los cuales tienen una fecha de corte. Esto puede llevar a respuestas obsoletas (por ejemplo, información sobre investigaciones científicas recientes no incluida) o a la incapacidad de responder sobre eventos posteriores a su entrenamiento. Aunque las respuestas puedan parecer convincentes, pueden ser incorrectas o no reflejar el estado actual del conocimiento.
+Falta de Transparencia y Fuentes: Generalmente, los LLMs no indican cómo llegaron a una respuesta específica ni citan las fuentes de información utilizadas. Esto obliga a confiar ciegamente en la precisión del modelo, sin posibilidad de verificar la información externamente.
+Funcionamiento de RAG
+
+La Generación Aumentada por Recuperación opera conectando el LLM a un almacén de datos externo y actualizado. El proceso es el siguiente:
+
+Recepción del Prompt: El usuario o sistema envía una consulta (prompt) al LLM.
+Recuperación de Información: Antes de generar una respuesta, el sistema RAG utiliza un componente llamado recuperador (retriever). Este busca y extrae información relevante y específica del almacén de datos externo, basándose en el contenido del prompt.
+Aumentación del Contexto: La información recuperada (que se presume actualizada y fiable) se inyecta en el contexto que se le proporciona al LLM, junto con el prompt original.
+Generación de Respuesta: El LLM utiliza tanto el prompt original como la información adicional recuperada para formular una respuesta más precisa y fundamentada.
+Ejemplo Ilustrativo: Resultados Deportivos en Tiempo Real
+
+Si se quisiera utilizar un LLM para obtener resultados actualizados de partidos de fútbol:
+
+Se conectaría el LLM a una base de datos que contenga los marcadores en tiempo real (asumiendo que esta fuente es fiable y está actualizada).
+Al solicitar un resultado, el sistema RAG consultaría primero la base de datos para obtener la información pertinente.
+Esta información se añadiría al contexto del LLM.
+El LLM generaría la respuesta utilizando los datos en tiempo real recuperados.
+Este enfoque soluciona los dos problemas principales: se obtiene información actualizada y se dispone de una fuente verificable (el almacén de datos). Con RAG, se aprovecha la capacidad de razonamiento y comprensión del lenguaje natural del LLM, pero la base del conocimiento proviene de una fuente externa controlada y actualizada, actuando el LLM como una interfaz inteligente hacia esos datos.
+
+Arquitectura General de RAG (Alto Nivel)
+
+Prompt: Entrada inicial del usuario.
+Vectorización (Opcional): El prompt puede convertirse en un vector para facilitar la búsqueda semántica.
+Recuperación: El recuperador busca documentos o datos relevantes en el almacén (frecuentemente una base de datos vectorial) basándose en la similitud con el prompt.
+Aumentación: Los datos recuperados se combinan con el prompt original para formar la entrada final del LLM.
+Generación: El LLM produce la respuesta basándose en el contexto aumentado.
+Evidencia (Opcional): El sistema puede citar las fuentes o datos específicos utilizados para generar la respuesta.
+Una ventaja adicional es que si la información no se encuentra en el almacén de datos, el sistema RAG puede indicarlo explícitamente ("No se encontró información relevante en la base de datos proporcionada"), en lugar de generar una respuesta incorrecta o inventada (alucinación).
+
+Beneficios Principales de RAG
+
+Evita Reentrenamientos Costosos: Permite que los LLMs utilicen información actualizada o específica de un dominio sin necesidad de reentrenar el modelo completo. Basta con mantener actualizado el almacén de datos externo.
+Validación de Fuentes: Proporciona transparencia sobre el origen de la información, permitiendo la verificación y aumentando la confianza en las respuestas.
+Capacidad de Indicar Desconocimiento: Reduce el riesgo de desinformación. Es preferible que el sistema indique que no conoce la respuesta a que proporcione información falsa o engañosa.
+Consideraciones y Desafíos
+
+La implementación de RAG presenta ciertos desafíos:
+
+Calidad y Relevancia de los Datos Recuperados: La efectividad del sistema depende críticamente de la calidad de los datos en el almacén y de la precisión del recuperador para encontrar la información más relevante para cada prompt.
+Eficiencia de la Recuperación: El proceso de búsqueda y recuperación debe ser rápido para no introducir latencia significativa y perjudicar la experiencia del usuario. La selección de la información a retornar debe ser precisa.
+Garantizar el Uso de Datos Aumentados: Es necesario asegurar que el LLM priorice o se base fundamentalmente en la información recuperada al generar la respuesta. Esto a menudo requiere técnicas específicas de ingeniería de prompts.
+Perspectiva Adicional sobre la Fiabilidad
+
+Desde el punto de vista de la fiabilidad, la capacidad de un sistema RAG para admitir que no tiene la respuesta basándose en los datos proporcionados es una ventaja considerable sobre los LLMs que podrían generar información incorrecta pero convincente. Es preferible saber que no se tiene la información a ser potencialmente engañado por una respuesta incorrecta.
+
+(Nota: El autor original menciona no ser un experto absoluto en RAG, pero presenta estos conceptos como una introducción general para fomentar una mayor investigación sobre su aplicabilidad.)
+FIN VIDEO 1
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
